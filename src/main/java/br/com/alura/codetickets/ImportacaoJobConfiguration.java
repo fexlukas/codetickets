@@ -1,5 +1,6 @@
 package br.com.alura.codetickets;
 
+import org.springframework.batch.core.configuration.annotation.EnableJdbcJobRepository;
 import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.job.builder.JobBuilder;
 import org.springframework.batch.core.job.parameters.RunIdIncrementer;
@@ -10,21 +11,22 @@ import org.springframework.batch.infrastructure.item.ItemReader;
 import org.springframework.batch.infrastructure.item.ItemWriter;
 import org.springframework.batch.infrastructure.item.database.BeanPropertyItemSqlParameterSourceProvider;
 import org.springframework.batch.infrastructure.item.database.builder.JdbcBatchItemWriterBuilder;
-import org.springframework.batch.infrastructure.item.file.FlatFileItemReader;
 import org.springframework.batch.infrastructure.item.file.builder.FlatFileItemReaderBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import javax.sql.DataSource;
-import java.time.LocalDateTime;
 
+@Configuration
 public class ImportacaoJobConfiguration {
 
     @Autowired
     private PlatformTransactionManager transactionManager;
 
+    @Bean
     public Job job(Step passoInicial, JobRepository jobRepository){
 
         return new JobBuilder("geracao-tickets", jobRepository)
@@ -47,7 +49,7 @@ public class ImportacaoJobConfiguration {
     public ItemReader<Importacao> reader(){
         return new FlatFileItemReaderBuilder<Importacao>()
                 .name("leitura-csv")
-                .resource(new FileSystemResource("Filas/dados.csv"))
+                .resource(new FileSystemResource("files/dados.csv"))
                 .comments("--")
                 .delimited()
                 .delimiter(";")
