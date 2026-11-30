@@ -22,7 +22,7 @@ public class ImportacaoMapper implements FieldSetMapper<Importacao> {
         importacao.setNascimento(LocalDate.parse(fieldSet.readString("nascimento"), dateFormatter));
         importacao.setEvento(fieldSet.readString("evento"));
         importacao.setData(LocalDate.parse(fieldSet.readString("data"), dateFormatter));
-        importacao.setTipoIngresso(fieldSet.readString("cliente"));
+        importacao.setTipoIngresso(fieldSet.readString("tipoIngresso"));
         importacao.setValor(fieldSet.readDouble("valor"));
         importacao.setHoraImportacao(LocalDateTime.now());
         return importacao;
